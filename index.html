@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect with Prime Star Technologies</title>
+<meta name="description" content="Send your inquiry to Prime Star Technologies. تواصل مع نجمة الصفوة للتقنية المحدودة">
+<meta name="theme-color" content="#003459">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#inquiry" data-i18n="skip">Skip to the form</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <img class="logo" src="assets/logo.svg" width="208" height="207" alt="Prime Star Technologies">
+    <div class="lang" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="false">AR</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <section class="intro">
+        <h1 data-i18n="title">Connect with Prime Star Technologies</h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="tagline" data-i18n="tagline">Your Trusted Technology Solution Partner</p>
+        <p class="lead" data-i18n="lead">Tell us what you need and the right team will get back to you.</p>      </section>
+
+      <section class="card" id="inquiry" aria-labelledby="form-title">
+        <form id="form" action="https://formspree.io/f/mrpkyyed" method="POST">
+          <h2 id="form-title" data-i18n="formTitle">Send us your inquiry</h2>
+          <p class="hint" data-i18n="allRequired">All fields are required.</p>
+
+          <div class="fields">
+            <div class="field">
+              <label for="name" data-i18n="name">Full Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="name-error">
+              <p class="error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="company" data-i18n="company">Company Name</label>
+              <input id="company" name="company" type="text" autocomplete="organization" required maxlength="120" aria-describedby="company-error">
+              <p class="error" id="company-error"></p>
+            </div>
+            <div class="field">
+              <label for="email" data-i18n="email">Email Address</label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" dir="ltr" aria-describedby="email-error">
+              <p class="error" id="email-error"></p>
+            </div>
+            <div class="field">
+              <label for="mobile" data-i18n="mobile">Mobile Number</label>
+              <input id="mobile" name="mobile" type="tel" autocomplete="tel" required maxlength="20" dir="ltr" placeholder="05XXXXXXXX" aria-describedby="mobile-hint mobile-error">
+              <p class="note" id="mobile-hint" data-i18n="mobileHint">Saudi: 05XXXXXXXX. Other countries: start with + and the country code.</p>
+              <p class="error" id="mobile-error"></p>
+            </div>
+            <div class="field">
+              <label for="division" data-i18n="division">Division</label>
+              <select id="division" name="division" required aria-describedby="division-error">
+                <option value="" data-i18n="chooseDivision">Select a division</option>
+                <option value="Mechanical, Electrical and Plumbing" data-i18n="d1">Mechanical, Electrical and Plumbing</option>
+                <option value="Extra Low Voltage Systems" data-i18n="d2">Extra Low Voltage Systems</option>
+                <option value="Engineering Products" data-i18n="d3">Engineering Products</option>
+                <option value="Kitchen &amp; Laundry" data-i18n="d4">Kitchen &amp; Laundry</option>
+                <option value="Acoustics" data-i18n="d5">Acoustics</option>
+              </select>
+              <p class="error" id="division-error"></p>
+            </div>
+            <div class="field">
+              <label for="inquiry_type" data-i18n="type">Inquiry Type</label>
+              <select id="inquiry_type" name="inquiry_type" required aria-controls="other-field" aria-describedby="inquiry_type-error">
+                <option value="" data-i18n="chooseType">Select an inquiry type</option>
+                <option value="Request a Quotation" data-i18n="t1">Request a Quotation</option>
+                <option value="Product Inquiry" data-i18n="t2">Product Inquiry</option>
+                <option value="Project Inquiry" data-i18n="t3">Project Inquiry</option>
+                <option value="Business Partnership" data-i18n="t4">Business Partnership</option>
+                <option value="Other" data-i18n="t5">Other</option>
+              </select>
+              <p class="error" id="inquiry_type-error"></p>
+            </div>
+            <div class="field full" id="other-field" hidden>
+              <label for="other_details" data-i18n="other">Please describe your inquiry</label>
+              <textarea id="other_details" name="other_details" rows="4" maxlength="2000" required disabled aria-describedby="other_details-error"></textarea>
+              <p class="error" id="other_details-error"></p>
+            </div>
+          </div>
+
+          <div class="field consent">
+            <label class="check">
+              <input id="consent" name="consent" type="checkbox" value="Agreed" required aria-describedby="consent-error">
+              <span data-i18n="consent">I agree that Prime Star Technologies may use the information I submit to respond to my inquiry. It is sent through Formspree, our form service provider.</span>
+            </label>
+            <p class="error" id="consent-error"></p>
+          </div>
+
+          <!-- spam trap: hidden from people, ignored by Formspree when empty -->
+          <input type="text" name="_gotcha" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_subject" value="New website inquiry - Prime Star Technologies">
+          <input type="hidden" name="page_language" id="page_language" value="en">
+
+          <div class="alert" id="alert" role="alert" hidden></div>
+          <button class="submit" id="submit" type="submit"><span data-i18n="submit">Submit Inquiry</span></button>
+          <p class="sr" id="status" role="status"></p>
+        </form>
+
+        <div class="success" id="success" tabindex="-1" hidden>
+          <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg>
+          <div lang="en" dir="ltr">
+            <h2>Thank you. Your inquiry has been sent.</h2>
+            <p>Our team will contact you using the details you provided.</p>
+          </div>
+          <div lang="ar" dir="rtl">
+            <h2>شكرًا لك، تم إرسال استفسارك بنجاح.</h2>
+            <p>سيتواصل معك فريقنا عبر بيانات الاتصال التي قدمتها.</p>
+          </div>
+          <button type="button" class="again" id="again" data-i18n="again">Send another inquiry</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p data-i18n="company_full">Prime Star Technologies Co. Ltd.</p>
+    <p data-i18n="cities">Jeddah · Riyadh · Madinah · Alkhobar</p>
+    <p class="links">
+      <a href="mailto:info@primestartech.com" dir="ltr">info@primestartech.com</a>
+      <a href="tel:+966126529000" dir="ltr">+966 12 6529000</a>
+      <a href="https://www.primestartech.com" dir="ltr" rel="noopener">www.primestartech.com</a>
+    </p>
+  </div>
+</footer>
+
+<noscript><p class="nojs">JavaScript is off: the page is shown in English. يرجى تفعيل JavaScript لعرض الصفحة بالعربية.</p></noscript>
+<script src="script.js"></script>
+</body>
+</html>
