@@ -15,7 +15,7 @@ const text = {
     type: "Inquiry Type", chooseType: "Select an inquiry type",
     t1: "Request a Quotation", t2: "Product Inquiry", t3: "Project Inquiry", t4: "Business Partnership", t5: "Other",
     other: "Please describe your inquiry",
-    consent: "I agree that Prime Star Technologies may use the information I submit to respond to my inquiry. It is sent through Formspree, our form service provider.",
+    consent: "I agree that Prime Star Technologies may use the information I submit to respond to my inquiry. It is sent through Web3Forms, our form service provider.",
     submit: "Submit Inquiry", sending: "Sending…", again: "Send another inquiry",
     company_full: "Prime Star Technologies Co. Ltd.",
     cities: "Jeddah · Riyadh",
@@ -42,7 +42,7 @@ const text = {
     type: "نوع الاستفسار", chooseType: "اختر نوع الاستفسار",
     t1: "طلب عرض سعر", t2: "استفسار عن منتج", t3: "استفسار عن مشروع", t4: "شراكة تجارية", t5: "أخرى",
     other: "يرجى وصف استفسارك",
-    consent: "أوافق على أن تستخدم نجمة الصفوة للتقنية المحدودة المعلومات التي أرسلها للرد على استفساري. تُرسل المعلومات عبر Formspree، مزوّد خدمة النماذج لدينا.",
+    consent: "أوافق على أن تستخدم نجمة الصفوة للتقنية المحدودة المعلومات التي أرسلها للرد على استفساري. تُرسل المعلومات عبر Web3Forms، مزوّد خدمة النماذج لدينا.",
     submit: "إرسال الاستفسار", sending: "جارٍ الإرسال…", again: "إرسال استفسار آخر",
     company_full: "نجمة الصفوة للتقنية المحدودة",
     cities: "جدة · الرياض",
@@ -171,7 +171,9 @@ async function submit(event) {
       headers: { Accept: "application/json" },
       signal: controller.signal
     });
-    if (!response.ok) throw Object.assign(new Error("HTTP " + response.status), { rejected: true });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || (result && result.success === false)) throw Object.assign(new Error("HTTP " + response.status), { rejected: true });
+    if (!result || result.success !== true) throw new Error("Unconfirmed response");
     sent = true;
     form.hidden = true;
     success.hidden = false;
