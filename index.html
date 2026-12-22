@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=multi">
 </head>
 <body>
 <a class="skip" href="#inquiry" data-i18n="skip">Skip to the form</a>
@@ -37,7 +37,7 @@
       <section class="card" id="inquiry" aria-labelledby="form-title">
         <form id="form" action="https://api.web3forms.com/submit" method="POST">
           <h2 id="form-title" data-i18n="formTitle">Send us your inquiry</h2>
-          <p class="hint" data-i18n="allRequired">All fields are required.</p>
+          <p class="hint" data-i18n="allRequired">All fields are required unless marked optional.</p>
 
           <div class="fields">
             <div class="field">
@@ -61,34 +61,42 @@
               <p class="note" id="mobile-hint" data-i18n="mobileHint">Saudi: 05XXXXXXXX. Other countries: start with + and the country code.</p>
               <p class="error" id="mobile-error"></p>
             </div>
-            <div class="field">
-              <label for="division" data-i18n="division">Division</label>
-              <select id="division" name="division" required aria-describedby="division-error">
-                <option value="" data-i18n="chooseDivision">Select a division</option>
-                <option value="Mechanical, Electrical and Plumbing" data-i18n="d1">Mechanical, Electrical and Plumbing</option>
-                <option value="Extra Low Voltage Systems" data-i18n="d2">Extra Low Voltage Systems</option>
-                <option value="Engineering Products" data-i18n="d3">Engineering Products</option>
-                <option value="Kitchen &amp; Laundry" data-i18n="d4">Kitchen &amp; Laundry</option>
-                <option value="Acoustics" data-i18n="d5">Acoustics</option>
-              </select>
+            <div class="field multi" data-multi="division">
+              <label for="division" id="division-label" data-i18n="division">Division</label>
+              <div class="multi-box">
+                <button type="button" class="multi-toggle" id="division" aria-expanded="false" aria-controls="division-list" aria-labelledby="division-label division-value" aria-describedby="division-error"><span class="multi-value empty" id="division-value">Select divisions</span></button>
+                <div class="multi-list" id="division-list" role="group" aria-labelledby="division-label" hidden>
+                  <label class="check"><input type="checkbox" name="division" value="Mechanical, Electrical and Plumbing"><span data-i18n="d1">Mechanical, Electrical and Plumbing</span></label>
+                  <label class="check"><input type="checkbox" name="division" value="Extra Low Voltage Systems"><span data-i18n="d2">Extra Low Voltage Systems</span></label>
+                  <label class="check"><input type="checkbox" name="division" value="Engineering Products"><span data-i18n="d3">Engineering Products</span></label>
+                  <label class="check"><input type="checkbox" name="division" value="Kitchen &amp; Laundry"><span data-i18n="d4">Kitchen &amp; Laundry</span></label>
+                  <label class="check"><input type="checkbox" name="division" value="Acoustics"><span data-i18n="d5">Acoustics</span></label>
+                </div>
+              </div>
               <p class="error" id="division-error"></p>
             </div>
-            <div class="field">
-              <label for="inquiry_type" data-i18n="type">Inquiry Type</label>
-              <select id="inquiry_type" name="inquiry_type" required aria-controls="other-field" aria-describedby="inquiry_type-error">
-                <option value="" data-i18n="chooseType">Select an inquiry type</option>
-                <option value="Request a Quotation" data-i18n="t1">Request a Quotation</option>
-                <option value="Product Inquiry" data-i18n="t2">Product Inquiry</option>
-                <option value="Project Inquiry" data-i18n="t3">Project Inquiry</option>
-                <option value="Business Partnership" data-i18n="t4">Business Partnership</option>
-                <option value="Other" data-i18n="t5">Other</option>
-              </select>
+            <div class="field multi" data-multi="inquiry_type">
+              <label for="inquiry_type" id="inquiry_type-label" data-i18n="type">Inquiry Type</label>
+              <div class="multi-box">
+                <button type="button" class="multi-toggle" id="inquiry_type" aria-expanded="false" aria-controls="inquiry_type-list" aria-labelledby="inquiry_type-label inquiry_type-value" aria-describedby="inquiry_type-error"><span class="multi-value empty" id="inquiry_type-value">Select inquiry types</span></button>
+                <div class="multi-list" id="inquiry_type-list" role="group" aria-labelledby="inquiry_type-label" hidden>
+                  <label class="check"><input type="checkbox" name="inquiry_type" value="Request a Quotation"><span data-i18n="t1">Request a Quotation</span></label>
+                  <label class="check"><input type="checkbox" name="inquiry_type" value="Product Inquiry"><span data-i18n="t2">Product Inquiry</span></label>
+                  <label class="check"><input type="checkbox" name="inquiry_type" value="Project Inquiry"><span data-i18n="t3">Project Inquiry</span></label>
+                  <label class="check"><input type="checkbox" name="inquiry_type" value="Business Partnership"><span data-i18n="t4">Business Partnership</span></label>
+                  <label class="check"><input type="checkbox" name="inquiry_type" value="Other" aria-controls="other-field"><span data-i18n="t5">Other</span></label>
+                </div>
+              </div>
               <p class="error" id="inquiry_type-error"></p>
             </div>
             <div class="field full" id="other-field" hidden>
               <label for="other_details" data-i18n="other">Please describe your inquiry</label>
               <textarea id="other_details" name="other_details" rows="4" maxlength="2000" required disabled aria-describedby="other_details-error"></textarea>
               <p class="error" id="other_details-error"></p>
+            </div>
+            <div class="field full">
+              <label for="additional_notes" data-i18n="notes">Additional Notes (Optional)</label>
+              <textarea id="additional_notes" name="additional_notes" rows="3" maxlength="2000"></textarea>
             </div>
           </div>
 
@@ -142,6 +150,6 @@
 </footer>
 
 <noscript><p class="nojs">JavaScript is off: the page is shown in English. يرجى تفعيل JavaScript لعرض الصفحة بالعربية.</p></noscript>
-<script src="script.js?v=web3forms"></script>
+<script src="script.js?v=multi"></script>
 </body>
 </html>
